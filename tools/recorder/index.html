@@ -285,7 +285,7 @@ function tick(){
   let msg = fmt(it.type === 'free' ? U.goFree : U.go, t.toFixed(1));
   const floor = (it.place && roomFloorFor(it.place) != null) ? roomFloorFor(it.place) : quickFloor;
   const sp = pct(recLevels, 0.9);
-  
+
   setCue(msg, 'go', true);
 }
 
