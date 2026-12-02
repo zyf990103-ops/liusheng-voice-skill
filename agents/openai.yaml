@@ -1,0 +1,4 @@
+interface:
+  display_name: "开口 · 我的声音"
+  short_description: "用自己的声音配自然旁白，每遍提供具体情境和读法，试听后直接选用"
+  default_prompt: "使用 $kaikou，优先沿用我确认的声音包；需要录音时，为每遍安排不同的语气、氛围、情境和读法。"

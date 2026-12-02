@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23285edd%27/%3E%3Cpath d=%27M8 12v8m8-13v18m8-13v8%27 stroke=%27white%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<title>录音</title>
+<style>
+:root{--bg:#f1f5fb;--card:#fff;--ink:#172b46;--muted:#65758c;--line:#dbe4f0;--accent:#285edd;--on-accent:#fff;--soft:#eaf0fb;--bar:#a7bce1;--rec:#ce4056;--rec-bg:#fbe9ed;--ok:#247354;--ok-bg:#e8f4ef;--warn:#986012;--warn-bg:#fff2d9}
+@media(prefers-color-scheme:dark){:root{--bg:#101827;--card:#19263b;--ink:#e7eefb;--muted:#a9b8cf;--line:#32425c;--accent:#93b5ff;--on-accent:#142343;--soft:#22334f;--bar:#526c97;--rec:#ff8d9d;--rec-bg:#472a39;--ok:#8bd5b5;--ok-bg:#203e37;--warn:#edc27b;--warn-bg:#493c26}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;border-radius:9px;transition:background .15s,border-color .15s}button:hover:not(:disabled){background:var(--soft);border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button.primary,.pick{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}button.primary:hover:not(:disabled),.pick:hover:not(:disabled){background:var(--accent);filter:brightness(.94)}h1,h2,p{margin-top:0}h1{font-size:32px;letter-spacing:-.6px;line-height:1.3;margin:0}h2{font-size:23px;margin:0 0 8px}.sub,.keys,.lab{font-size:14px;color:var(--muted)}.brand{font-size:16px;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:10px;margin-bottom:22px}.brand svg{width:28px;height:28px}.flow{display:flex;gap:14px;align-items:center;margin-top:22px;color:var(--muted);font-size:14px;flex-wrap:wrap}.flow .current{color:var(--accent);font-weight:650}.flow .sep{color:var(--muted);opacity:.5}.card{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:24px}.chip,.badge{display:inline-block;font-size:12px;line-height:1.7;border-radius:5px;padding:3px 9px;background:var(--soft);color:var(--muted)}.chip.ok{background:var(--ok-bg);color:var(--ok)}.chip.warn{background:var(--warn-bg);color:var(--warn)}.err{color:var(--rec)}kbd{font:11px ui-monospace,Menlo,monospace;opacity:.55;margin-left:8px}.done-banner{padding:17px 22px;background:var(--ok-bg);color:var(--ok);border:1px solid var(--line);border-radius:9px}details{color:var(--muted);font-size:13px}summary{cursor:pointer;min-height:30px}details[open]>summary{margin-bottom:12px}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}@media(max-width:600px){h1{font-size:27px}.card{padding:20px}.flow{gap:9px;font-size:12px}}
+
+.wrap{max-width:1280px;margin:auto;padding:38px 32px 40px;display:grid;gap:20px}.workspace{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}.sidebar{grid-column:1;grid-row:1;padding:24px 20px;position:sticky;top:24px}.sidebar h2{font-size:17px}.sidebar>p{font-size:13px;color:var(--muted);margin-bottom:16px}.main{min-width:0;display:grid;gap:18px}.intro{color:var(--muted);font-size:15px;white-space:pre-line;line-height:1.9;margin-bottom:2px}.header-line{display:flex;justify-content:space-between;gap:16px;align-items:center}.progress{color:var(--accent);background:var(--soft);padding:7px 13px;border-radius:6px;white-space:nowrap;font-size:14px}.mic{display:grid;gap:10px;padding:18px 24px}.mic-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}select{flex:1 1 210px;min-width:0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}#noise{font-size:13px;padding:8px 10px}.meter{display:flex;gap:12px;align-items:center}#meter{width:100%;min-width:0;flex:1;height:38px}.peak{font-size:12px;color:var(--muted);white-space:nowrap}#meterHint,#asrNote{font-size:12px}.read{padding:30px 34px;display:grid;gap:18px}.tag{display:grid;gap:5px}.tag b{font-size:23px;line-height:1.4}.tag>span{font-size:13px;color:var(--muted)}#tagBadges{display:none}.place{font-size:14px;color:var(--muted)}.place small{display:block}.note{font-size:13px;color:var(--muted);white-space:pre-line}.direction{background:var(--soft);padding:18px 20px;border-radius:8px;border-left:3px solid var(--accent)}.direction-title{color:var(--accent);font-size:15px;font-weight:650;margin-bottom:10px}.direction dl{margin:0;display:grid;grid-template-columns:64px 1fr;gap:6px 12px;font-size:14px}.direction dt{color:var(--muted)}.direction dd{margin:0}.script-label{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;margin-bottom:-6px}.script{font-size:clamp(23px,2.5vw,29px);line-height:1.95;font-weight:500;letter-spacing:.4px;white-space:pre-line;margin:0;padding:8px 0 16px;min-height:130px}.script.prompt{font-size:25px}.explain{padding:24px;background:var(--soft);border-radius:8px;line-height:1.9}.explain h3{font-size:25px;margin:0 0 10px}.explain p{margin:0}.cue{font-size:16px;min-height:29px;font-weight:600;display:flex;gap:8px;align-items:center}.cue.go{color:var(--rec)}.cue.lead{color:var(--muted)}.dot{width:10px;height:10px;background:var(--rec);border-radius:50%;animation:blink 1s infinite}@keyframes blink{50%{opacity:.3}}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:18px;border-top:1px solid var(--line)}#rec{padding:13px 22px;min-width:170px}#rec.on{background:var(--rec);border-color:var(--rec);color:var(--on-accent)}#importBtn,#skipBtn{padding:8px;font-size:13px;border-color:transparent;color:var(--muted)}.result{display:grid;gap:10px;font-size:13px}.chips{display:flex;flex-wrap:wrap;gap:7px}.roomres{display:flex;gap:28px}.roomres .big{font-size:24px}.roomres .lab{font-size:12px}.diff{font-size:14px;color:var(--muted)}mark{background:var(--warn-bg);color:var(--warn)}.rows{display:grid;gap:20px}.rowh{font-size:13px;margin-bottom:9px;color:var(--muted)}.rowh .badge{margin-left:5px}.cells{display:flex;gap:6px;flex-wrap:wrap}.cell{font-size:12px;padding:7px 8px;min-width:40px}.cell.cur{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);color:var(--accent);background:var(--soft)}.cell.done{background:var(--ok-bg);color:var(--ok)}.cell.warned{background:var(--warn-bg);color:var(--warn)}.cell.cur.done,.cell.cur.warned{border-color:var(--accent)}.row.skip{opacity:.6}.footer{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer details{max-width:100%;overflow-wrap:anywhere}@media(max-width:850px){.wrap{padding:25px 18px}.workspace{grid-template-columns:1fr}.sidebar{grid-row:2;position:static}.rows{grid-template-columns:repeat(2,minmax(0,1fr))}.read{padding:24px}.header-line{align-items:start;flex-direction:column}.script{min-height:0}}@media(max-width:500px){.read{padding:20px}.direction{padding:15px}.direction dl{grid-template-columns:53px 1fr;gap:7px;font-size:13px}.script{font-size:24px}.script-label{font-size:12px}.tag b{font-size:21px}.actions{gap:8px}#rec{flex:1 1 100%}.rows{grid-template-columns:1fr 1fr}.footer{display:block}.progress{padding:5px 10px}.peak{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M3 11v6M8.5 6v16M14 2v24M19.5 8v12M25 11v6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>开口 <span style="font-weight:400;color:var(--muted)">/ 我的声音工作室</span></div><div class="header-line"><h1 id="title"></h1><span id="progress" class="progress"></span></div><div class="flow"><span class="current">01 录下我的声音</span><span class="sep" aria-hidden="true">→</span><span class="">02 听一听，选声音</span><span class="sep" aria-hidden="true">→</span><span class="">03 配成完整旁白</span></div></header>
+<section class="intro" id="intro" hidden></section>
+<div class="workspace">
+<aside class="card sidebar" aria-label="录音目录"><h2>录音目录</h2><p>点序号切换 · 已录内容会保留</p><div class="rows" id="grid"></div></aside>
+<main class="main">
+<section class="card mic" aria-label="麦克风设置">
+<div class="mic-row"><button id="enable" class="primary"></button><select id="device" aria-label="选择麦克风" hidden></select><button id="noise" hidden></button><span id="noiseResult" class="chip" hidden></span><span id="roomChip" class="chip" hidden></span></div>
+<div class="meter" id="meterRow" hidden><canvas id="meter" aria-hidden="true"></canvas><div class="peak" id="peak"></div></div>
+<div class="sub" id="meterHint" hidden></div><div class="err" id="micErr" hidden></div><div class="sub" id="asrNote" hidden></div>
+</section>
+<section class="card read" aria-label="当前录音">
+<div class="tag"><b id="tagName"></b><span id="tagHint"></span><span id="tagBadges"></span></div>
+<div class="place" id="placeBox" hidden></div><div class="note" id="note" hidden></div>
+<div class="direction" id="direction" hidden><div class="direction-title" id="directionTitle"></div><dl id="directionBody"></dl></div>
+<div class="explain" id="explain" hidden></div>
+<div class="script-label" id="scriptLabel"><span>只读下面这段，提示不用念</span><span id="scriptCount"></span></div>
+<p class="script" id="script"></p>
+<div class="cue" id="cue" role="status" aria-live="polite"></div>
+<div class="actions"><button id="rec" class="primary" disabled><span></span><kbd></kbd></button><button id="play" disabled><span></span><kbd>P</kbd></button><button id="next"><span></span><kbd>N</kbd></button><button id="importBtn"></button><button id="skipBtn" hidden></button><input type="file" id="file" accept="audio/*,.m4a,.wav,.aif,.aiff,.caf,.mp3,.flac" hidden></div>
+<div class="result" id="result" hidden><details><summary>录音检查结果</summary><div class="roomres" id="roomRes" hidden></div><div class="chips" id="chips"></div><div class="diff" id="diff"></div></details></div>
+</section><div class="done-banner" id="doneBanner" hidden></div>
+</main></div><footer class="footer"><span id="localNote"></span><details><summary>查看保存位置</summary><span id="outPath"></span></details></footer>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const L = {
+zh:{
+  title:'录音', local:'录音只保存在这台电脑上', savedTo:'保存到 {0}', progress:'必录 {0} / {1}',
+  enable:'开启麦克风', noise:'检查环境声', quietPls:'请保持安静…',
+  peakNone:'峰值 --', peak:'峰值 {0} dB', meterHint:'念的时候，峰值保持在 -18 到 -6 dB 最好。',
+  snrLive:'声音已收到',
+  micDenied:'麦克风权限被拒绝。请到“系统设置 → 隐私与安全性 → 麦克风”里允许当前应用。',
+  micNone:'没有找到麦克风，请检查连接。', micFail:'麦克风打不开：{0}', micAlt:' 也可以把 http://127.0.0.1:{0} 复制到 Chrome 里打开。',
+  noMic:'当前窗口不支持录音',
+  rec:'开始录音', stop:'结束录音', redo:'重录这一条', play:'听一遍', next:'下一条', space:'空格',
+  importBtn:'导入文件', skip:'跳过这一组', unskip:'取消跳过',
+  lead:'先别开口，停 1 秒…', roomLead:'保持安静…',
+  go:'开始念 · {0} 秒 · 念完停 1 秒，再按空格', goFree:'开始说 · {0} 秒 · 说完停 1 秒，再按空格',
+  goRoom:'别出声 · {0} / {1} 秒，到时间会自己停',
+  saving:'正在保存…', importing:'正在导入…', saveFail:'保存失败：{0}，请重录这一条', importFail:'导入失败：{0}',
+  type:{read:'照稿念', free:'随便说', room:'房间声', env:'同一段话，换地方或换读法', import:'手机录音'},
+  takeN:'第 {0} 遍', lineN:'第 {0} 句', partN:'第 {0} 段', optional:'可选', feeds:'用在 {0}',
+  place:'地点：{0}', group:'同一段话一共要录 {0} 个版本，这是第 {1} 个。手机或电脑和嘴的距离、角度，每个版本都保持一样。',
+  saved:'{0} 秒 · 已保存', imported:'{0} 秒 · 已导入',
+  w:{clip:'有爆音，离麦克风远一点再录', quiet:'声音偏小，靠近一点再录', noise:'底噪偏大，关掉风扇和空调，或者换个安静的地方',
+     echo:'尾音拖得长，回声偏重：离墙远一点，或者换个软装多的房间', short:'这条偏短，可以再多说一点',
+     events:'这几秒里有说话声或者别的响声，保持安静再录一遍', noisy:'偏吵：先关空调风扇、关上门窗，或者换个房间再测'},
+  n:{noise:'这里本来就要有空调声，底噪高是对的', echo:'这里本来就要有回声，尾音长是对的', noisy:'这个地方本来就要吵，偏吵是对的'},
+  levelOk:'音量和底噪正常', snr:'信噪比 {0} dB', snrRoom:'比房间声高 {0} dB', tail:'字尾衰减 {0} dB', rate:'语速 {0} 字/秒',
+  roomFloor:'本房间底噪 {0} dBFS', noRoom:'这个地方还没录房间声',
+  asrPend:'正在核对文字…', asrPendFree:'正在转写…', asrDone:'已转写', asrMatch:'和稿子一致', asrDiff:'有 {0} 处和稿子不同',
+  asrMaybe:'语音识别也可能听错，你自己判断要不要重录。', asrLine:'稿子 {0} → 听到 {1}', none:'（无）',
+  asrErr:'文字核对失败，可以继续录', asrOff:'本次未开启文字核对，录音仍会自动保存。', asrLoading:'文字核对准备中，你可以先开始录音。',
+  rmMed:'底噪中位数', rmP10:'最安静的 10%', verdict:{quiet:'很安静', ok:'可以录', noisy:'偏吵'},
+  roomExplain:'<h3>这一步在量什么</h3><p>克隆模型会把录音里的一切都学过去：空调的嗡嗡声、房间的回声，参考里有什么，克隆出来就带着什么。所以先什么都别说，录 {0} 秒房间本来的声音，量一下底噪。按空格开始，到时间会自己停。</p><ul><li><b>dBFS</b>：数字录音的电平，0 是最响，越往负越安静。</li><li><b>底噪中位数</b>：这几秒里大部分时间的底噪。低于 {1} 算很安静；{1} 到 {2} 可以录；高于 {2} 就偏吵，先关空调风扇、关上门窗，或者换个房间再测。</li><li><b>最安静的 10%</b>：这几秒里最安静那一小段的电平。它和中位数差不多，说明是一直都在的底噪（空调、冰箱、电脑风扇）；差得多，说明有时有时无的声音（车声、说话声）。</li><li>后面每一条，人声要比底噪高 {3} dB 以上，这个差叫<b>信噪比</b>，每条录完都会显示。</li></ul>',
+  importExplain:'这一条不在页面上录。按上面的说明用手机录好，传到这台电脑上（比如用隔空投送），再点「导入文件」选它，m4a 和 wav 都可以。也可以先跳过，回头再导。',
+  done:'必录的 {0} 条都录好了，回到对话告诉我一声就行。', skipped:'跳过', mark:{ok:'✓', bad:'!'}
+},
+en:{
+  title:'Recorder', local:'Recordings stay on this computer', savedTo:'Saving to {0}', progress:'Required {0} / {1}',
+  enable:'Turn on microphone', noise:'Quick noise check (3 s, not saved)', quietPls:'Stay quiet…',
+  peakNone:'Peak --', peak:'Peak {0} dB', meterHint:'While reading, keep peaks between -18 and -6 dB.',
+  snrLive:'SNR about {0} dB',
+  micDenied:'Microphone access was denied. Allow it in System Settings → Privacy & Security → Microphone.',
+  micNone:'No microphone found. Check the connection.', micFail:'Could not open the microphone: {0}', micAlt:' You can also open http://127.0.0.1:{0} in Chrome.',
+  noMic:'This window cannot record',
+  rec:'Record', stop:'Stop', redo:'Record again', play:'Play', next:'Next', space:'Space',
+  importBtn:'Import file', skip:'Skip this set', unskip:'Undo skip',
+  lead:'Wait one second…', roomLead:'Stay quiet…',
+  go:'Read now · {0} s · pause 1 s at the end, then press Space', goFree:'Talk now · {0} s · pause 1 s at the end, then press Space',
+  goRoom:'Silence · {0} / {1} s, stops by itself',
+  saving:'Saving…', importing:'Importing…', saveFail:'Save failed: {0}. Please record this one again', importFail:'Import failed: {0}',
+  type:{read:'Read', free:'Free talk', room:'Room tone', env:'Same text, different place or reading', import:'Phone recording'},
+  takeN:'Take {0}', lineN:'Line {0}', partN:'Part {0}', optional:'optional', feeds:'for {0}',
+  place:'Place: {0}', group:'This text is recorded in {0} versions; this is number {1}. Keep the same distance and angle every time.',
+  saved:'{0} s · saved', imported:'{0} s · imported',
+  w:{clip:'Clipping: move back a little', quiet:'Too quiet: move a little closer', noise:'Too much background noise: turn off fans and AC, or find a quieter room',
+     echo:'Long tails, strong echo: move away from walls or use a softer room', short:'A bit short, say a little more',
+     events:'Something made a sound during the silence. Stay quiet and try again', noisy:'Noisy: turn off AC and fans, close doors and windows, or change rooms'},
+  n:{noise:'This place is meant to be noisy, so a high floor is expected', echo:'This place is meant to echo, so long tails are expected', noisy:'This place is meant to be noisy'},
+  levelOk:'Level and noise look fine', snr:'SNR {0} dB', snrRoom:'{0} dB above room tone', tail:'Word-end drop {0} dB', rate:'{0} words/s',
+  roomFloor:'Room floor {0} dBFS', noRoom:'No room tone for this place yet',
+  asrPend:'Checking the words…', asrPendFree:'Transcribing…', asrDone:'Transcribed', asrMatch:'Matches the script', asrDiff:'{0} differences from the script',
+  asrMaybe:'Speech recognition can be wrong too; decide for yourself whether to redo it.', asrLine:'script {0} → heard {1}', none:'(none)',
+  asrErr:'Word check failed; you can keep going', asrOff:'Word checking is off for this session. Recordings will still be saved.', asrLoading:'Word checking is getting ready. You can start recording.',
+  rmMed:'Noise floor (median)', rmP10:'Quietest 10%', verdict:{quiet:'very quiet', ok:'fine to record', noisy:'noisy'},
+  roomExplain:'<h3>What this measures</h3><p>A cloning model learns everything in the recording, including the AC hum and the room echo. So first record {0} seconds of the room with nobody talking, to measure the noise floor. Press Space; it stops by itself.</p><ul><li><b>dBFS</b>: digital level, 0 is the loudest, more negative is quieter.</li><li><b>Median</b>: the floor most of the time. Below {1} is very quiet; {1} to {2} is fine; above {2} is noisy: turn off AC and fans, close the windows, or change rooms.</li><li><b>Quietest 10%</b>: the level of the quietest moments. Close to the median means steady noise (AC, fridge, computer fan); far below means on-and-off sounds (traffic, voices).</li><li>Every take after this should be at least {3} dB louder than the floor. That gap is the <b>SNR</b>, shown after each take.</li></ul>',
+  importExplain:'This one is not recorded on this page. Record it on your phone as described, send it to this computer (AirDrop works), then click Import file. m4a and wav both work. You can also skip it and import later.',
+  done:'All {0} required takes are done. Go back to the chat and say so.', skipped:'skipped', mark:{ok:'✓', bad:'!'}
+}};
+let U = L.zh;
+const fmt = (s, ...a) => s.replace(/\{(\d)\}/g, (_, i) => a[+i]);
+const db = v => (v == null ? '--' : (+v).toFixed(0).replace('-', '−'));
+
+const WORKLET = `class Tap extends AudioWorkletProcessor{process(i){const c=i[0];if(c&&c[0])this.port.postMessage(c[0].slice(0));return true}}registerProcessor('tap',Tap)`;
+const LEAD_MS = 1000, TAIL_MS = 350, BLOCK = 2400;
+
+let S = {items:[], takes:{}, skipped:[], thresholds:{}}, SLOTS = [], BY = {}, cur = null;
+let ctx = null, stream = null, source = null, tap = null;
+let phase = 'off';              // off | idle | lead | rec | tail | saving | noise | importing
+let chunks = [], startAt = 0, leadTimer = null, tickTimer = null;
+let levels = [], recLevels = [], blockPeak = 0, blockSum = 0, blockN = 0, holdPeak = -120, noiseVals = null, quickFloor = null;
+const player = new Audio();
+
+function index(){
+  SLOTS = []; BY = {};
+  S.items.forEach(it => it.slots.forEach(s => { const o = {...s, item:it}; SLOTS.push(o); BY[s.id] = o; }));
+}
+async function refresh(){
+  S = await (await fetch('/api/state')).json();
+  index(); render();
+}
+const isSkipped = it => S.skipped.includes(it.key);
+const canIdle = () => phase === 'idle' || phase === 'off';
+
+function encodeWav(samples, rate){
+  const buf = new ArrayBuffer(44 + samples.length * 3), v = new DataView(buf);
+  const str = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  str(0,'RIFF'); v.setUint32(4, 36 + samples.length * 3, true); str(8,'WAVE');
+  str(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+  v.setUint32(24,rate,true); v.setUint32(28,rate*3,true); v.setUint16(32,3,true); v.setUint16(34,24,true);
+  str(36,'data'); v.setUint32(40, samples.length * 3, true);
+  for (let i = 0, o = 44; i < samples.length; i++, o += 3){
+    const s = Math.max(-1, Math.min(1, samples[i]));
+    const n = Math.round(s < 0 ? s * 8388608 : s * 8388607);
+    v.setUint8(o, n & 255); v.setUint8(o+1, (n >> 8) & 255); v.setUint8(o+2, (n >> 16) & 255);
+  }
+  return new Blob([buf], {type:'audio/wav'});
+}
+
+function micError(e){
+  const box = $('#micErr');
+  const why = (e && e.name === 'NotAllowedError') ? U.micDenied
+    : (e && e.name === 'NotFoundError') ? U.micNone
+    : fmt(U.micFail, (e && e.message) || e);
+  box.textContent = why + fmt(U.micAlt, S.port || location.port);
+  box.hidden = false;
+}
+
+async function buildGraph(rate){
+  ctx = rate ? new AudioContext({sampleRate:rate}) : new AudioContext();
+  await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([WORKLET],{type:'text/javascript'})));
+  tap = new AudioWorkletNode(ctx,'tap');
+  tap.port.onmessage = e => onBlock(e.data);
+  const mute = ctx.createGain(); mute.gain.value = 0;
+  tap.connect(mute).connect(ctx.destination);
+}
+
+async function startMic(deviceId){
+  $('#micErr').hidden = true;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ micError(new Error(U.noMic)); return; }
+  try {
+    if (stream) stream.getTracks().forEach(t => t.stop());
+    stream = await navigator.mediaDevices.getUserMedia({audio:{
+      deviceId: deviceId ? {exact:deviceId} : undefined,
+      echoCancellation:false, noiseSuppression:false, autoGainControl:false,
+      channelCount:1, sampleRate:48000
+    }});
+    if (!ctx){ try { await buildGraph(48000); } catch { await buildGraph(); } }
+    await ctx.resume();
+    if (source) source.disconnect();
+    try { source = ctx.createMediaStreamSource(stream); }
+    catch { await ctx.close(); await buildGraph(); source = ctx.createMediaStreamSource(stream); }
+    source.connect(tap);
+    phase = 'idle';
+    await listDevices();
+    $('#enable').hidden = true;
+    ['#device','#noise','#meterRow','#meterHint'].forEach(s => $(s).hidden = false);
+    render(); resizeMeter();
+  } catch (e){ micError(e); }
+}
+
+async function listDevices(){
+  const sel = $('#device'), active = stream.getAudioTracks()[0].getSettings().deviceId;
+  const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'audioinput' && d.deviceId !== 'default' && d.deviceId !== 'communications');
+  sel.innerHTML = '';
+  devs.forEach(d => {
+    const o = document.createElement('option');
+    o.value = d.deviceId; o.textContent = d.label || 'Mic';
+    if (d.deviceId === active) o.selected = true;
+    sel.append(o);
+  });
+}
+
+function onBlock(block){
+  if (phase === 'lead' || phase === 'rec' || phase === 'tail') chunks.push(block);
+  for (let i = 0; i < block.length; i++){
+    const a = Math.abs(block[i]);
+    if (a > blockPeak) blockPeak = a;
+    blockSum += a * a;
+  }
+  blockN += block.length;
+  if (blockN >= BLOCK){
+    const pk = 20 * Math.log10(blockPeak + 1e-6), rms = 10 * Math.log10(blockSum / blockN + 1e-12);
+    levels.push(pk); if (levels.length > 160) levels.shift();
+    holdPeak = Math.max(holdPeak - 0.8, pk);
+    if (noiseVals) noiseVals.push(rms);
+    if (phase === 'rec') recLevels.push(rms);
+    blockPeak = 0; blockSum = 0; blockN = 0;
+  }
+}
+
+function resizeMeter(){
+  const c = $('#meter'), r = c.getBoundingClientRect();
+  c.width = Math.max(1, r.width * devicePixelRatio); c.height = Math.max(1, r.height * devicePixelRatio);
+}
+
+function drawMeter(){
+  const c = $('#meter');
+  if (!$('#meterRow').hidden){
+    const g = c.getContext('2d'), W = c.width, H = c.height, st = getComputedStyle(document.documentElement);
+    g.clearRect(0,0,W,H);
+    const bar = st.getPropertyValue('--bar'), rec = st.getPropertyValue('--rec');
+    const n = 160, step = W / n, bw = Math.max(1, step * 0.62), start = n - levels.length;
+    const live = phase === 'rec' || phase === 'lead' || phase === 'tail';
+    levels.forEach((v, i) => {
+      const h = Math.max(1.5 * devicePixelRatio, H * Math.max(0, (v + 60) / 60));
+      g.fillStyle = (v > -0.5 || live) ? rec : bar;
+      g.fillRect((start + i) * step, (H - h) / 2, bw, h);
+    });
+    $('#peak').textContent = holdPeak < -70 ? U.peakNone : fmt(U.peak, db(holdPeak));
+  }
+  requestAnimationFrame(drawMeter);
+}
+
+function setCue(text, cls, dot){
+  const c = $('#cue');
+  c.className = 'cue ' + (cls || '');
+  c.innerHTML = '';
+  if (dot){ const d = document.createElement('span'); d.className = 'dot'; c.append(d); }
+  c.append(document.createTextNode(text));
+}
+
+function roomFloorFor(place){
+  let best = null;
+  S.items.filter(it => it.type === 'room' && it.place === place).forEach(it => it.slots.forEach(s => {
+    const t = S.takes[s.id];
+    if (t && t.floor_median_db != null && (!best || t.stamp > best.stamp)) best = t;
+  }));
+  return best ? best.floor_median_db : null;
+}
+
+function pct(arr, q){
+  if (!arr.length) return null;
+  const a = arr.slice().sort((x, y) => x - y);
+  return a[Math.min(a.length - 1, Math.floor(q * a.length))];
+}
+
+function startRec(){
+  const s = BY[cur];
+  if (phase !== 'idle' || !s || s.item.type === 'import') return;
+  player.pause();
+  chunks = []; recLevels = []; phase = 'lead'; startAt = performance.now();
+  setCue(s.item.type === 'room' ? U.roomLead : U.lead, 'lead', true);
+  render();
+  leadTimer = setTimeout(() => { phase = 'rec'; render(); tick(); tickTimer = setInterval(tick, 200); }, LEAD_MS);
+}
+
+function tick(){
+  const s = BY[cur], t = (performance.now() - startAt) / 1000, it = s.item;
+  if (it.type === 'room'){
+    const need = (it.auto_stop || it.min_sec + 0.5);
+    setCue(fmt(U.goRoom, Math.max(0, t - LEAD_MS / 1000).toFixed(1), need), 'go', true);
+    if (t - LEAD_MS / 1000 >= need) stopRec();
+    return;
+  }
+  let msg = fmt(it.type === 'free' ? U.goFree : U.go, t.toFixed(1));
+  const floor = (it.place && roomFloorFor(it.place) != null) ? roomFloorFor(it.place) : quickFloor;
+  const sp = pct(recLevels, 0.9);
+  
+  setCue(msg, 'go', true);
+}
+
+function stopRec(){
+  if (phase !== 'rec' && phase !== 'lead') return;
+  clearTimeout(leadTimer); clearInterval(tickTimer);
+  if (phase === 'lead'){ phase = 'idle'; chunks = []; setCue(''); render(); return; }
+  phase = 'tail';
+  setCue(U.saving, 'lead');
+  render();
+  setTimeout(save, TAIL_MS);
+}
+
+async function put(url, body, type){
+  const r = await fetch(url, {method:'PUT', headers:{'X-Recorder':'1','Content-Type':type}, body});
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.status);
+  return j;
+}
+
+async function save(){
+  phase = 'saving';
+  const len = chunks.reduce((a, b) => a + b.length, 0), all = new Float32Array(len);
+  let o = 0; for (const b of chunks){ all.set(b, o); o += b.length; }
+  chunks = [];
+  const id = cur;
+  try {
+    S.takes[id] = await put('/api/take/' + id, encodeWav(all, ctx.sampleRate), 'audio/wav');
+    unskipLocal(BY[id].item);
+    setCue('');
+  } catch (e){ setCue(fmt(U.saveFail, e.message), 'go'); }
+  phase = ctx ? 'idle' : 'off';
+  render(); pollAsr();
+}
+
+function unskipLocal(it){ S.skipped = S.skipped.filter(k => k !== it.key); }
+
+async function importFile(file){
+  if (!file || !canIdle()) return;
+  const id = cur, prev = phase, ext = (file.name.split('.').pop() || 'bin').replace(/[^A-Za-z0-9]/g, '').slice(0, 5);
+  phase = 'importing'; setCue(U.importing, 'lead'); render();
+  try {
+    S.takes[id] = await put('/api/import/' + id + '?ext=' + encodeURIComponent(ext), file, file.type || 'application/octet-stream');
+    unskipLocal(BY[id].item);
+    setCue('');
+  } catch (e){ setCue(fmt(U.importFail, e.message), 'go'); }
+  phase = prev === 'off' ? 'off' : 'idle';
+  render(); pollAsr();
+}
+
+async function toggleSkip(){
+  const it = BY[cur].item;
+  if (!canIdle()) return;
+  try {
+    const j = await put('/api/skip/' + it.key, JSON.stringify({skip: !isSkipped(it)}), 'application/json');
+    S.skipped = j.skipped;
+    if (isSkipped(it)) nextTake(); else render();
+  } catch (e){ setCue(e.message, 'go'); }
+}
+
+let polling = false;
+async function pollAsr(){
+  if (polling) return;
+  polling = true;
+  try {
+    while (Object.values(S.takes).some(t => t.asr && t.asr.status === 'pending')){
+      await new Promise(r => setTimeout(r, 900));
+      const fresh = await (await fetch('/api/state')).json();
+      S.takes = fresh.takes; S.asr = fresh.asr;
+      render();
+    }
+  } catch {}
+  polling = false;
+}
+
+async function testNoise(){
+  if (phase !== 'idle') return;
+  phase = 'noise'; noiseVals = [];
+  const box = $('#noiseResult');
+  box.hidden = false; box.className = 'chip'; box.textContent = U.quietPls;
+  render();
+  await new Promise(r => setTimeout(r, 3000));
+  const med = pct(noiseVals, 0.5);
+  noiseVals = null; phase = 'idle'; quickFloor = med;
+  const th = S.thresholds, v = med < th.floor_quiet ? 'quiet' : med < th.floor_ok ? 'ok' : 'noisy';
+  box.className = 'chip ' + (v === 'noisy' ? 'warn' : 'ok');
+  box.textContent = db(med) + ' dBFS · ' + U.verdict[v];
+  render();
+}
+
+function nextTake(){
+  if (!SLOTS.length) return;
+  const i = SLOTS.findIndex(s => s.id === cur);
+  const after = SLOTS.slice(i + 1).concat(SLOTS.slice(0, i));
+  const nxt = after.find(s => !S.takes[s.id] && !isSkipped(s.item)) || SLOTS[(i + 1) % SLOTS.length];
+  cur = nxt.id; setCue(''); render();
+}
+
+function selectTake(id){
+  if (!canIdle()) return;
+  player.pause(); cur = id; history.replaceState(null,'','#'+cur); setCue(''); render();
+}
+
+function playTake(){
+  if (!S.takes[cur] || !canIdle()) return;
+  player.src = '/api/audio/' + cur + '?t=' + S.takes[cur].stamp;
+  player.currentTime = 0; player.play();
+}
+
+function chip(box, text, cls){ const s = document.createElement('span'); s.className = 'chip ' + (cls || ''); s.textContent = text; box.append(s); }
+
+function slotLabel(s){
+  const it = s.item;
+  if (it.type === 'free') return fmt(U.partN, s.n);
+  if (it.type === 'read' && s.text && it.slots.length > 1 && it.slots.some(x => x.text !== s.text)) return fmt(U.lineN, s.n);
+  if (it.slots.length > 1) return fmt(U.takeN, s.n);
+  return '';
+}
+
+function isBad(t){
+  return t && (((t.warnings || []).length) || (t.asr && t.asr.status === 'done' && (t.asr.diffs || []).length));
+}
+
+function renderDirection(s){
+  const fallback = [
+    {title:'自然说给朋友听',tone:'平常说话的音量，清楚、不端着',mood:'放松，像一段面对面的闲聊',scene:'熟悉的朋友就在你旁边，等着听你说',delivery:'一句一停，句尾自然落下，不刻意压低嗓音。'},
+    {title:'耐心多讲一点',tone:'柔和，语速稍慢',mood:'有耐心，希望对方听明白',scene:'朋友刚问你一遍，你再慢慢说清楚',delivery:'重点词稍重，转折处停半拍，保持自己的说话习惯。'},
+    {title:'轻松地分享',tone:'亲近，带一点笑意',mood:'心情不错，随口分享',scene:'事情讲完了，你和朋友轻松回味',delivery:'比上一遍松一点，最后一句轻轻收住，不演夸张情绪。'}
+  ];
+  const speech = ['read','free','env'].includes(s.item.type);
+  const d = s.tone || s.scene ? s : fallback[(s.n-1)%3];
+  $('#direction').hidden = !speech;
+  if (!speech) return;
+  $('#directionTitle').textContent = '这一遍 · ' + (d.title || '自然说话');
+  const box = $('#directionBody'); box.innerHTML = '';
+  [['语气','tone'],['氛围','mood'],['情境','scene'],['怎么念','delivery']].forEach(([label,key])=>{
+    if (!d[key]) return;
+    const dt=document.createElement('dt'),dd=document.createElement('dd');
+    dt.textContent=label;dd.textContent=d[key];box.append(dt,dd);
+  });
+}
+
+function render(){
+  const s = BY[cur];
+  if (!s) return;
+  const it = s.item, take = S.takes[cur], th = S.thresholds;
+  const skippedNow = isSkipped(it);
+
+  const label = slotLabel(s);
+  $('#tagName').textContent = (it.title || U.type[it.type]) + (it.slots.length > 1 ? ' · 第 ' + s.n + ' / ' + it.slots.length + ' 遍' : '');
+  renderDirection(s);
+  $('#tagHint').textContent = it.hint || '';
+  const badges = $('#tagBadges'); badges.innerHTML = '';
+  const badge = t => { const b = document.createElement('span'); b.className = 'badge'; b.textContent = t; badges.append(b, ' '); };
+  badge(U.type[it.type]);
+  if (it.optional) badge(U.optional);
+  if (it.feeds) badge(fmt(U.feeds, it.feeds));
+
+  const pb = $('#placeBox');
+  const showPlace = it.type === 'room' || it.type === 'env' || it.type === 'import' || it.label;
+  pb.hidden = !(showPlace && (it.label || it.place_label));
+  pb.innerHTML = '';
+  if (!pb.hidden){
+    pb.append(document.createTextNode(it.label || fmt(U.place, it.place_label)));
+    const extra = [];
+    if (it.place_note) extra.push(it.place_note);
+    if (it.type === 'env'){
+      const grp = S.items.filter(x => x.type === 'env' && x.group === it.group);
+      if (grp.length > 1) extra.push(fmt(U.group, grp.length, grp.indexOf(it) + 1));
+    }
+    if (extra.length){ const sm = document.createElement('small'); sm.textContent = extra.join(' '); pb.append(sm); }
+  }
+  $('#note').hidden = !it.note; $('#note').textContent = it.note || '';
+
+  const ex = $('#explain');
+  if (it.type === 'room'){ ex.hidden = false; ex.innerHTML = '<h3>先安静待 ' + it.min_sec + ' 秒</h3><p>这一步不用说话，也不用读任何文字。<br>点击开始后保持安静，时间到了会自动保存。</p>'; }
+  else if (it.type === 'import'){ ex.hidden = false; ex.textContent = U.importExplain; }
+  else ex.hidden = true;
+
+  const sc = $('#script');
+  sc.className = 'script' + (it.type === 'free' ? ' prompt' : (s.text && s.text.length < 40) ? ' lines' : '');
+  sc.textContent = it.type === 'free' ? s.prompt : (s.text || '');
+  sc.hidden = !sc.textContent;
+  $('#scriptLabel').hidden = !sc.textContent;
+  $('#scriptCount').textContent = sc.textContent ? sc.textContent.length + ' 字' : '';
+
+  const rc = $('#roomChip'), floor = it.place ? roomFloorFor(it.place) : null;
+  rc.hidden = it.type === 'room' || !it.place;
+  rc.className = 'chip' + (floor == null ? '' : floor < th.floor_ok ? ' ok' : ' warn');
+  rc.textContent = floor == null ? U.noRoom : (S.ui === 'en' ? 'Room sound saved' : '环境声已保存');
+
+  const an = $('#asrNote');
+  const asrSt = (S.asr || {}).status;
+  an.hidden = !(asrSt === 'off' || asrSt === 'loading');
+  an.textContent = asrSt === 'off' ? U.asrOff : U.asrLoading;
+
+  const rec = $('#rec'), active = phase === 'lead' || phase === 'rec';
+  rec.hidden = it.type === 'import';
+  rec.classList.toggle('on', active);
+  rec.disabled = !(phase === 'idle' || active);
+  rec.firstChild.textContent = active ? U.stop : take ? U.redo : U.rec;
+  rec.lastChild.textContent = U.space;
+  $('#play').disabled = !take || !canIdle();
+  $('#play').firstChild.textContent = U.play;
+  $('#next').disabled = !canIdle();
+  $('#next').firstChild.textContent = U.next;
+  $('#importBtn').textContent = U.importBtn;
+  $('#importBtn').disabled = !canIdle();
+  $('#importBtn').className = it.type === 'import' ? 'primary' : '';
+  const sk = $('#skipBtn');
+  sk.hidden = !(it.optional || it.type === 'import');
+  sk.textContent = skippedNow ? U.unskip : U.skip;
+  sk.disabled = !canIdle();
+  $('#noise').disabled = phase !== 'idle';
+  $('#device').disabled = phase !== 'idle';
+
+  const result = $('#result'), chips = $('#chips'), diff = $('#diff'), rr = $('#roomRes');
+  result.hidden = !take;
+  $('#result summary').textContent = take ? '已保存 · ' + take.duration.toFixed(1) + ' 秒 · 查看录音检查' : '录音检查结果';
+  chips.innerHTML = ''; diff.innerHTML = ''; rr.innerHTML = ''; rr.hidden = true;
+  if (take){
+    chip(chips, fmt(take.source === 'import' ? U.imported : U.saved, take.duration.toFixed(1)), 'ok');
+    if (take.kind === 'room'){
+      rr.hidden = false;
+      const cell = (lab, v) => { const d = document.createElement('div'); d.innerHTML = '<div class="lab"></div><div class="big"></div>'; d.firstChild.textContent = lab; d.lastChild.textContent = db(v) + ' dBFS'; rr.append(d); };
+      cell(U.rmMed, take.floor_median_db); cell(U.rmP10, take.floor_p10_db);
+      chip(chips, U.verdict[take.verdict], take.verdict === 'noisy' ? 'warn' : 'ok');
+    } else {
+      const noiseExpected = (take.notes || []).includes('noise');
+      const cls = v => v >= th.snr_min ? 'ok' : noiseExpected ? '' : 'warn';
+      chip(chips, fmt(U.snr, db(take.snr_db)), cls(take.snr_db));
+      if (take.snr_room_db != null) chip(chips, fmt(U.snrRoom, db(take.snr_room_db)), cls(take.snr_room_db));
+      if (take.tail_drop_db != null) chip(chips, fmt(U.tail, take.tail_drop_db.toFixed(0)));
+      if (take.rate) chip(chips, fmt(U.rate, take.rate.toFixed(1)));
+    }
+    (take.warnings || []).forEach(w => chip(chips, U.w[w] || w, 'warn'));
+    (take.notes || []).forEach(w => chip(chips, U.n[w] || w));
+    if (!(take.warnings || []).length && !(take.notes || []).length && take.kind !== 'room') chip(chips, U.levelOk, 'ok');
+    const a = take.asr || {}, hasText = !!s.text;
+    if (a.status === 'pending') chip(chips, hasText ? U.asrPend : U.asrPendFree);
+    else if (a.status === 'done' && !hasText){ chip(chips, U.asrDone, 'ok'); diff.append(a.text || ''); }
+    else if (a.status === 'done' && !(a.diffs || []).length) chip(chips, U.asrMatch, 'ok');
+    else if (a.status === 'done'){
+      chip(chips, fmt(U.asrDiff, a.diffs.length), 'warn');
+      diff.append(U.asrMaybe);
+      a.diffs.slice(0, 8).forEach(d => {
+        const line = document.createElement('div'), m1 = document.createElement('mark'), m2 = document.createElement('mark');
+        m1.textContent = d.want || U.none; m2.textContent = d.heard || U.none;
+        const parts = U.asrLine.split(/\{[01]\}/);
+        line.append(parts[0], m1, parts[1], m2, parts[2] || '');
+        diff.append(line);
+      });
+    } else if (a.status === 'error') chip(chips, U.asrErr);
+  }
+
+  const grid = $('#grid');
+  grid.innerHTML = '';
+  S.items.forEach(item => {
+    const row = document.createElement('div'); row.className = 'row' + (isSkipped(item) ? ' skip' : '');
+    const h = document.createElement('div'); h.className = 'rowh';
+    h.textContent = item.title || U.type[item.type];
+    if (item.optional){ const b = document.createElement('span'); b.className = 'badge'; b.textContent = U.optional; h.append(b); }
+    const cells = document.createElement('div'); cells.className = 'cells';
+    item.slots.forEach(sl => {
+      const t = S.takes[sl.id], b = document.createElement('button'), bad = isBad(t);
+      b.className = 'cell' + (sl.id === cur ? ' cur' : '') + (bad ? ' warned' : t ? ' done' : '') + (isSkipped(item) && !t ? ' skipped' : '');
+      b.textContent = sl.n + (bad ? ' !' : t ? ' ✓' : '');
+      b.title = sl.title || (item.title + ' · 第 ' + sl.n + ' 遍');
+      b.setAttribute('aria-current', sl.id === cur ? 'step' : 'false');
+      b.setAttribute('aria-label', sl.id + (t ? ' ok' : isSkipped(item) ? ' ' + U.skipped : ''));
+      b.onclick = () => { selectTake(sl.id); b.blur(); };
+      cells.append(b);
+    });
+    row.append(h, cells); grid.append(row);
+  });
+
+  const req = SLOTS.filter(x => !x.item.optional), have = req.filter(x => S.takes[x.id]).length;
+  $('#progress').textContent = fmt(U.progress, have, req.length);
+  $('#doneBanner').hidden = have < req.length;
+  $('#doneBanner').textContent = S.done || fmt(U.done, req.length);
+}
+
+$('#enable').onclick = () => startMic();
+$('#device').onchange = e => { startMic(e.target.value); e.target.blur(); };
+$('#noise').onclick = e => { e.target.blur(); testNoise(); };
+$('#rec').onclick = e => { e.currentTarget.blur(); (phase === 'lead' || phase === 'rec') ? stopRec() : startRec(); };
+$('#play').onclick = e => { e.currentTarget.blur(); playTake(); };
+$('#next').onclick = e => { e.currentTarget.blur(); if (canIdle()) nextTake(); };
+$('#importBtn').onclick = e => { e.currentTarget.blur(); $('#file').value = ''; $('#file').click(); };
+$('#file').onchange = e => importFile(e.target.files[0]);
+$('#skipBtn').onclick = e => { e.currentTarget.blur(); toggleSkip(); };
+addEventListener('resize', () => { if (!$('#meterRow').hidden) resizeMeter(); });
+addEventListener('hashchange', () => { const id=location.hash.slice(1); if (BY[id] && canIdle()) selectTake(id); });
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
+  if (e.code === 'Space'){
+    e.preventDefault();
+    if (e.repeat) return;
+    (phase === 'lead' || phase === 'rec') ? stopRec() : startRec();
+  } else if (e.code === 'KeyP') playTake();
+  else if (e.code === 'KeyN'){ if (canIdle()) nextTake(); }
+});
+
+refresh().then(() => {
+  U = L[S.ui] || L.zh;
+  document.documentElement.lang = S.ui === 'en' ? 'en' : 'zh-CN';
+  document.title = S.title || U.title;
+  $('#title').textContent = S.title || U.title;
+  $('#localNote').textContent = U.local;
+  $('#outPath').textContent = fmt(U.savedTo, S.out);
+  if (S.intro){ $('#intro').hidden = false; $('#intro').textContent = S.intro; }
+  $('#enable').textContent = U.enable; $('#noise').textContent = U.noise; $('#meterHint').textContent = U.meterHint;
+  const first = SLOTS.find(x => !S.takes[x.id] && !isSkipped(x.item)) || SLOTS[0];
+  const linked=location.hash.slice(1);
+  cur = BY[linked] ? linked : first ? first.id : null;
+  render(); pollAsr();
+  const waitAsr = setInterval(async () => {   // Whisper 加载完以后，把"正在加载"的提示收掉
+    if ((S.asr || {}).status !== 'loading'){ clearInterval(waitAsr); return; }
+    try { S.asr = (await (await fetch('/api/state')).json()).asr; render(); } catch {}
+  }, 3000);
+});
+requestAnimationFrame(drawMeter);
+</script>
+</body>
+</html>

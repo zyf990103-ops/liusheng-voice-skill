@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "default_voice": "story",
+  "voices": [
+    {
+      "id": "explain",
+      "name": "讲解版",
+      "aliases": [
+        "讲解"
+      ],
+      "path": "packs/explain",
+      "preview_mp3": "packs/explain/preview.mp3",
+      "preview_wav": "packs/explain/preview.wav",
+      "description": "平稳清楚，适合解释与说明。",
+      "uses": [
+        "教程",
+        "知识讲解"
+      ],
+      "audition_number": 1
+    },
+    {
+      "id": "chat",
+      "name": "聊天版",
+      "aliases": [
+        "聊天"
+      ],
+      "path": "packs/chat",
+      "preview_mp3": "packs/chat/preview.mp3",
+      "preview_wav": "packs/chat/preview.wav",
+      "description": "放松随意，像面对面聊天。",
+      "uses": [
+        "日常分享",
+        "生活vlog"
+      ],
+      "audition_number": 2
+    },
+    {
+      "id": "story",
+      "name": "故事版",
+      "aliases": [
+        "故事",
+        "我的日常声音"
+      ],
+      "path": "packs/story",
+      "preview_mp3": "packs/story/preview.mp3",
+      "preview_wav": "packs/story/preview.wav",
+      "description": "自然叙述，有停顿和起伏。",
+      "uses": [
+        "故事",
+        "生活旁白"
+      ],
+      "audition_number": 3
+    }
+  ]
+}

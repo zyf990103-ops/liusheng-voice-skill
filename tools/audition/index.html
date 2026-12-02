@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23285edd%27/%3E%3Cpath d=%27M8 12v8m8-13v18m8-13v8%27 stroke=%27white%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<title>开口 · 选我的声音</title>
+<style>
+:root{--bg:#f1f5fb;--card:#fff;--ink:#172b46;--muted:#65758c;--line:#dbe4f0;--accent:#285edd;--on-accent:#fff;--soft:#eaf0fb;--bar:#a7bce1;--rec:#ce4056;--rec-bg:#fbe9ed;--ok:#247354;--ok-bg:#e8f4ef;--warn:#986012;--warn-bg:#fff2d9}
+@media(prefers-color-scheme:dark){:root{--bg:#101827;--card:#19263b;--ink:#e7eefb;--muted:#a9b8cf;--line:#32425c;--accent:#93b5ff;--on-accent:#142343;--soft:#22334f;--bar:#526c97;--rec:#ff8d9d;--rec-bg:#472a39;--ok:#8bd5b5;--ok-bg:#203e37;--warn:#edc27b;--warn-bg:#493c26}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;border-radius:9px;transition:background .15s,border-color .15s}button:hover:not(:disabled){background:var(--soft);border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button.primary,.pick{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}button.primary:hover:not(:disabled),.pick:hover:not(:disabled){background:var(--accent);filter:brightness(.94)}h1,h2,p{margin-top:0}h1{font-size:32px;letter-spacing:-.6px;line-height:1.3;margin:0}h2{font-size:23px;margin:0 0 8px}.sub,.keys,.lab{font-size:14px;color:var(--muted)}.brand{font-size:16px;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:10px;margin-bottom:22px}.brand svg{width:28px;height:28px}.flow{display:flex;gap:14px;align-items:center;margin-top:22px;color:var(--muted);font-size:14px;flex-wrap:wrap}.flow .current{color:var(--accent);font-weight:650}.flow .sep{color:var(--muted);opacity:.5}.card{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:24px}.chip,.badge{display:inline-block;font-size:12px;line-height:1.7;border-radius:5px;padding:3px 9px;background:var(--soft);color:var(--muted)}.chip.ok{background:var(--ok-bg);color:var(--ok)}.chip.warn{background:var(--warn-bg);color:var(--warn)}.err{color:var(--rec)}kbd{font:11px ui-monospace,Menlo,monospace;opacity:.55;margin-left:8px}.done-banner{padding:17px 22px;background:var(--ok-bg);color:var(--ok);border:1px solid var(--line);border-radius:9px}details{color:var(--muted);font-size:13px}summary{cursor:pointer;min-height:30px}details[open]>summary{margin-bottom:12px}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}@media(max-width:600px){h1{font-size:27px}.card{padding:20px}.flow{gap:9px;font-size:12px}}
+
+.wrap{max-width:1220px;margin:auto;padding:38px 32px 48px;display:grid;gap:24px}.header-line{display:flex;justify-content:space-between;gap:16px;align-items:center}.round{color:var(--muted);font-size:13px}.intro p{margin:0}.intro{font-size:15px;color:var(--muted);display:grid;gap:8px;padding:0 1px}.keys{font-size:12px}#levelNote{font-size:12px}.script{font-size:21px;line-height:1.95;margin:12px 0 0;white-space:pre-line}#textCard{border-left:3px solid var(--accent)}.realrow{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.realrow>.sub{margin-bottom:12px}.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.top b{font-size:19px;margin-right:auto}.play{font-size:14px;padding:7px 13px}.time{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.heard{font-size:12px;color:var(--muted)}.wave{display:flex;gap:10px;align-items:center;margin:20px 0}.wave canvas{width:100%;height:80px;min-width:0;cursor:pointer;display:block}.realrow .wave{margin:12px 0 0}.realrow canvas{height:36px}.lvl{width:4px;align-self:stretch;background:var(--soft);border-radius:4px;overflow:hidden;display:flex;align-items:flex-end}.lvl i{display:block;background:var(--accent);width:4px;min-height:2px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.cand{padding:24px;position:relative;display:flex;flex-direction:column;border-top:3px solid var(--bar);transition:border-color .15s}.cand.playing{border-color:var(--accent)}.cand.chosen{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.cand .top{gap:8px}.cand .top b{width:100%;font-size:23px}.cand .wave{margin:24px 0}.pick{width:100%;margin-top:auto;padding:12px;font-size:15px}.pick.confirm{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}.note-wrap{font-size:12px;margin:16px 0}.note{width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font-size:13px}.chip.chosen-tag{color:var(--accent);background:var(--soft);margin-top:2px;width:max-content}.rhead{display:flex;justify-content:space-between;align-items:center;gap:20px}.reveal{border-color:var(--accent);background:var(--soft)}.reveal p{margin:4px 0 0;color:var(--muted);font-size:14px}.footer{color:var(--muted);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px}#done{font-size:14px}.note:read-only{color:var(--muted)}@media(max-width:960px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.wrap{padding:25px 18px}.cards{grid-template-columns:1fr}.cand .top b{width:auto}.cand .wave{margin:16px 0}.wave canvas{height:58px}.header-line,.rhead{align-items:start;flex-direction:column}.script{font-size:19px}.round{font-size:12px}.footer{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap"><header><div class="brand"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M3 11v6M8.5 6v16M14 2v24M19.5 8v12M25 11v6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>开口 <span style="font-weight:400;color:var(--muted)">/ 我的声音工作室</span></div><div class="header-line"><h1>选一个，最像平时的你</h1><span class="round" id="roundName"></span></div><div class="flow"><span class="">01 录下我的声音</span><span class="sep" aria-hidden="true">→</span><span class="current">02 听一听，选声音</span><span class="sep" aria-hidden="true">→</span><span class="">03 配成完整旁白</span></div></header>
+<section class="intro" id="intro"><p id="introText"></p><p class="keys" id="keys"></p><p id="levelNote"></p></section>
+<section class="card" id="textCard"><details class="audition-script"><summary>查看这次的试听文案</summary><p class="script" id="text"></p></details><div class="realrow" id="realRow" hidden></div></section>
+<section class="card reveal" id="reveal" hidden aria-live="polite"></section>
+<div class="cards" id="cards"></div><div class="done-banner" id="done" hidden></div><div class="err" id="err" hidden role="alert"></div>
+<section id="again" hidden></section><footer class="footer"><span>音频与选择结果只保存在这台电脑</span><span>听完，选你最自然的一版</span></footer></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const mmss = t => { t = Math.max(0, t || 0); return Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0'); };
+const BIN = 0.25;            // "听了多少"按 0.25 秒一格记
+const HEARD_OK = 0.6;        // 听到六成算听过
+
+
+let S = null, D = {cards:{}};
+let actx = null, an = null, active = null;
+const P = {};                // 'real' 或 '1'…'n' → 播放器
+
+// ---------- 草稿：选定之前的听音进度与备注存在这个浏览器里，刷新不丢 ----------
+const draftKey = () => 'kaikou-audition:' + S.key;
+function loadDraft(){
+  try { D = JSON.parse(localStorage.getItem(draftKey())) || {cards:{}}; } catch { D = {cards:{}}; }
+  if (!D.cards) D.cards = {};
+}
+function saveDraft(){
+  for (const k in P){ if (k !== 'real' && P[k].bins) card(k).bins = Array.from(P[k].bins).join(''); }
+  try { localStorage.setItem(draftKey(), JSON.stringify(D)); } catch {}
+}
+const card = n => (D.cards[n] = D.cards[n] || {});
+
+// ---------- 播放 ----------
+function audio(){
+  if (!actx){
+    actx = new (window.AudioContext || window.webkitAudioContext)();
+    an = actx.createAnalyser(); an.fftSize = 2048; an.connect(actx.destination);
+  }
+  return actx;
+}
+const pos = p => !p.buf ? 0 : p.playing ? Math.min(p.buf.duration, audio().currentTime - p.t0) : p.offset;
+function mark(p, to){
+  if (!p.bins) return;
+  const a = Math.floor((p.from == null ? to : p.from) / BIN), b = Math.min(p.bins.length - 1, Math.floor(to / BIN));
+  for (let i = Math.max(0, a); i <= b; i++) p.bins[i] = 1;
+  p.from = to;
+}
+const heardFrac = p => p.bins && p.bins.length ? p.bins.reduce((a, b) => a + b, 0) / p.bins.length : 0;
+
+async function loadPlayer(key, url, ui){
+  const p = P[key] = {key, ui, buf:null, data:null, offset:0, playing:false, src:null, t0:0, bins:null, lvl:0, bars:null};
+  try {
+    const ab = await (await fetch(url)).arrayBuffer();
+    p.buf = await audio().decodeAudioData(ab);
+    p.data = p.buf.getChannelData(0);
+    p.bins = new Uint8Array(Math.ceil(p.buf.duration / BIN));
+    const saved = key !== 'real' && D.cards[key] && D.cards[key].bins;
+    if (saved && saved.length === p.bins.length) for (let i = 0; i < saved.length; i++) p.bins[i] = saved[i] === '1' ? 1 : 0;
+    else if (key !== 'real' && S.picks) { const prev=(S.picks.candidates||[]).find(r=>String(r.number)===key); if(prev) p.bins.fill(1,0,Math.round(p.bins.length*(prev.heard||0))); }
+  } catch (e){ p.err = true; }
+  sizeCanvas(p); draw(p); paint(p);
+}
+
+function play(key){
+  const p = P[key];
+  if (!p || !p.buf) return;
+  if (active && active !== key) pause(active);
+  const c = audio(); c.resume();
+  if (p.offset >= p.buf.duration - 0.05) p.offset = 0;
+  const src = c.createBufferSource();
+  src.buffer = p.buf; src.connect(an);
+  src.onended = () => {
+    if (p.src !== src) return;
+    mark(p, p.buf.duration);
+    p.offset = p.buf.duration; p.playing = false; p.src = null; p.from = null;
+    saveDraft(); draw(p); paint(p);
+  };
+  src.start(0, p.offset);
+  p.src = src; p.t0 = c.currentTime - p.offset; p.playing = true; p.from = p.offset; active = key;
+  Object.values(P).forEach(paint);
+}
+
+function pause(key){
+  const p = P[key];
+  if (!p || !p.playing) return;
+  p.offset = pos(p); mark(p, p.offset); p.from = null; p.playing = false;
+  const s = p.src; p.src = null; s.onended = null; try { s.stop(); } catch {}
+  saveDraft(); draw(p); paint(p);
+}
+
+function toggle(key){ const p = P[key]; if (!p) return; p.playing ? pause(key) : play(key); }
+
+function seek(key, frac){
+  const p = P[key];
+  if (!p || !p.buf) return;
+  if (p.playing) pause(key);
+  p.offset = Math.max(0, Math.min(p.buf.duration - 0.05, frac * p.buf.duration));
+  play(key);
+}
+
+// ---------- 波形和电平 ----------
+function sizeCanvas(p){
+  const c = p.ui.canvas, r = c.getBoundingClientRect();
+  c.width = Math.max(1, Math.round(r.width * devicePixelRatio)); c.height = Math.max(1, Math.round(r.height * devicePixelRatio));
+  p.bars = null;
+}
+
+function bars(p, n){
+  if (p.bars && p.bars.length === n) return p.bars;
+  const d = p.data, out = new Float32Array(n), step = d.length / n;
+  for (let i = 0; i < n; i++){
+    let s = 0; const a = Math.floor(i * step), b = Math.max(a + 1, Math.floor((i + 1) * step));
+    for (let j = a; j < b; j++) s += d[j] * d[j];
+    const db = 10 * Math.log10(s / (b - a) + 1e-12);
+    out[i] = Math.max(0.05, Math.min(1, (db + 54) / 48));
+  }
+  return (p.bars = out);
+}
+
+function draw(p){
+  const c = p.ui.canvas, g = c.getContext('2d'), W = c.width, H = c.height;
+  const st = getComputedStyle(document.documentElement);
+  g.clearRect(0, 0, W, H);
+  if (!p.buf) return;
+  const gap = 3 * devicePixelRatio, n = Math.max(10, Math.floor(W / gap)), bw = Math.max(1, gap * 0.62);
+  const v = bars(p, n), frac = pos(p) / p.buf.duration;
+  const ink = st.getPropertyValue('--ink').trim(), bar = st.getPropertyValue('--bar').trim();
+  for (let i = 0; i < n; i++){
+    const h = Math.max(2 * devicePixelRatio, H * v[i]);
+    g.fillStyle = (i + 0.5) / n <= frac ? ink : bar;
+    g.fillRect(i * gap, (H - h) / 2, bw, h);
+  }
+  if (frac > 0 && frac < 1){ g.fillStyle = ink; g.fillRect(Math.round(frac * W) - devicePixelRatio, 0, 2 * devicePixelRatio, H); }
+}
+
+let tbuf = null;
+function level(){
+  if (!an) return 0;
+  if (!tbuf) tbuf = new Float32Array(an.fftSize);
+  an.getFloatTimeDomainData(tbuf);
+  let s = 0; for (let i = 0; i < tbuf.length; i++) s += tbuf[i] * tbuf[i];
+  const db = 10 * Math.log10(s / tbuf.length + 1e-12);
+  return Math.max(0, Math.min(1, (db + 60) / 54));
+}
+
+function loop(){
+  const p = active && P[active];
+  if (p && p.playing){
+    mark(p, pos(p));
+    p.lvl = Math.max(level(), p.lvl * 0.88);
+    draw(p); paint(p);
+  }
+  Object.values(P).forEach(q => {
+    if (q !== p || !q.playing) q.lvl *= 0.85;
+    if (q.ui.lvl) q.ui.lvl.style.height = (q.lvl < 0.01 ? 0 : q.lvl * 100) + '%';
+  });
+  requestAnimationFrame(loop);
+}
+
+// ---------- 卡片 ----------
+function playerUI(parent, key, title, n){
+  const top = el('div', 'top');
+  const b = el('b', '', title);
+  const btn = el('button', 'play');
+  btn.append(el('span', '', '播放'));
+  if (n) btn.append(el('kbd', '', n));
+  btn.onclick = e => { e.currentTarget.blur(); toggle(key); };
+  const time = el('span', 'time', '加载中…');
+  const heard = el('span', 'heard');
+  top.append(b, btn, time, heard);
+  const wave = el('div', 'wave');
+  const canvas = el('canvas');
+  canvas.setAttribute('aria-label', title + ' 的波形，点一下跳到那里');
+  canvas.onclick = e => { const r = canvas.getBoundingClientRect(); seek(key, (e.clientX - r.left) / r.width); };
+  const lvl = el('div', 'lvl'), li = el('i');
+  lvl.append(li); lvl.setAttribute('aria-hidden', 'true');
+  wave.append(canvas, lvl);
+  parent.append(top, wave);
+  return {top, btn, label:btn.firstChild, time, heard, canvas, lvl:li};
+}
+
+function paint(p){
+  const u = p.ui;
+  if (p.err){ u.time.textContent = '读不了这段音频'; return; }
+  if (!p.buf) return;
+  u.label.textContent = p.playing ? '暂停' : '播放';
+  u.time.textContent = mmss(pos(p)) + ' / ' + mmss(p.buf.duration);
+  if (p.key !== 'real'){
+    const f = heardFrac(p);
+    u.heard.textContent = f > 0 ? '听了 ' + Math.round(f * 100) + '%' : '还没听';
+    u.root.classList.toggle('playing', p.playing);
+  }
+}
+
+function buildCard(c){
+  const n = String(c.n);
+  const sec = el('section', 'card cand'); sec.id = 'card' + n;
+  const ui = playerUI(sec, n, '第 ' + n + ' 版', c.n <= 9 ? n : '');
+  ui.root = sec;
+  const name = el('span', 'chip ok mono'); name.hidden = true; ui.name = name;
+  const pick = el('button', 'pick', '就选这个');
+  pick.onclick = e => { e.currentTarget.blur(); choose(c.n, pick); };
+  sec.append(name); ui.pick = pick; name.className = 'chip chosen-tag';
+  const note = el('input', 'note');
+  note.type = 'text'; note.maxLength = 300;
+  note.placeholder = '例如：有个字太快，结尾想再轻一点';
+  note.setAttribute('aria-label', '第 ' + n + ' 版的备注');
+  note.value = (D.cards[n] && D.cards[n].note) || '';
+  note.oninput = () => { card(n).note = note.value; saveDraft(); };
+  const noteWrap = el('details','note-wrap'); noteWrap.append(el('summary','','想记一句意见？（可选）'),note); sec.append(noteWrap,pick); ui.note = note; ui.noteWrap = noteWrap;
+  $('#cards').append(sec);
+  loadPlayer(n, '/api/audio/' + n, ui);
+}
+
+// ---------- 选定和揭晓 ----------
+let confirmTimer = null;
+async function choose(n, btn){
+  const unheard = S.cards.filter(c => heardFrac(P[c.n]) < HEARD_OK).length;
+  if (unheard && !btn.classList.contains('confirm')){
+    document.querySelectorAll('.pick.confirm').forEach(b => { b.classList.remove('confirm'); b.textContent = '就选这个'; });
+    btn.classList.add('confirm'); btn.textContent = '还有 ' + unheard + ' 个没听完，再点一次确定';
+    clearTimeout(confirmTimer);
+    confirmTimer = setTimeout(() => { btn.classList.remove('confirm'); btn.textContent = '就选这个'; }, 5000);
+    return;
+  }
+  clearTimeout(confirmTimer);
+  if (active) pause(active);
+  document.querySelectorAll('.pick').forEach(b => b.disabled = true);
+  saveDraft();
+  const cards = {};
+  S.cards.forEach(c => {
+    const d = D.cards[c.n] || {};
+    cards[c.n] = {note:d.note || '', heard:+heardFrac(P[c.n]).toFixed(2)};
+  });
+  try {
+    const r = await fetch('/api/pick', {method:'PUT', headers:{'X-Audition':'1', 'Content-Type':'application/json'},
+                                        body:JSON.stringify({chosen:n, cards})});
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || r.status);
+    S = j;
+    reveal(true);
+  } catch (e){
+    document.querySelectorAll('.pick').forEach(b => b.disabled = false);
+    btn.classList.remove('confirm'); btn.textContent = '就选这个';
+    showErr('没存上：' + e.message + '，再点一次试试');
+  }
+}
+
+function showErr(t){ const e = $('#err'); e.textContent = t; e.hidden = !t; }
+
+function reveal(fresh){
+  const p=S.picks, rows=p.candidates || [];
+  $('#intro').hidden=true; showErr('');
+  S.cards.forEach(c=>{
+    const r=rows.find(x=>x.number===c.n) || {},u=P[String(c.n)].ui;
+    u.root.classList.toggle('chosen',c.n===p.chosen_number);
+    u.name.textContent=c.n===p.chosen_number ? '已选用' : '备选';u.name.hidden=false;
+    u.pick.hidden=true;
+    u.note.value=r.note || '';u.note.readOnly=true;u.noteWrap.hidden=!r.note;
+  });
+  const box=$('#reveal');box.innerHTML='';box.hidden=false;
+  const head=el('div','rhead'),copy=el('div');
+  copy.append(el('h2','','已选用第 '+p.chosen_number+' 版'),el('p','','你的选择已经保存。下次配音会沿用这个声音，已有录音也会保留。'));
+  const again=el('button','','重新比较');again.onclick=reshuffle;
+  head.append(copy,again);box.append(head);
+  const d=$('#done');d.textContent='选好了。回到对话告诉我，就可以继续配音。';d.hidden=false;
+  if(fresh) box.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'});
+}
+
+async function reshuffle(){
+  if (active) pause(active);
+  try {
+    const r = await fetch('/api/reshuffle', {method:'PUT', headers:{'X-Audition':'1', 'Content-Type':'application/json'}, body:'{}'});
+    if (!r.ok) throw new Error(r.status);
+    location.reload();
+  } catch (e){ showErr('没能重新打乱：' + e.message); }
+}
+
+// ---------- 键盘：1 到 9 放对应的版本，0 放原声，空格暂停或接着放 ----------
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const tag = e.target.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA'){ if (e.key === 'Escape') e.target.blur(); return; }
+  if (/^[1-9]$/.test(e.key) && P[e.key]){ e.preventDefault(); toggle(e.key); }
+  else if (e.key === '0' && P.real){ e.preventDefault(); toggle('real'); }
+  else if (e.code === 'Space'){
+    e.preventDefault();
+    if (e.repeat) return;
+    if (active) toggle(active);
+    else if (P['1']) play('1');
+  }
+});
+addEventListener('resize', () => Object.values(P).forEach(p => { sizeCanvas(p); draw(p); }));
+
+// ---------- 开始 ----------
+(async () => {
+  try { S = await (await fetch('/api/round')).json(); }
+  catch (e){ showErr('连不上盲听服务，先在终端里启动 server.py'); return; }
+  document.title = '开口 · 选我的声音';
+  $('#roundName').textContent = S.n + ' 个声音版本 · 顺序已打乱';
+  loadDraft();
+  $('#introText').textContent = '先听听你的原声，再依次播放下面的版本。听着最像平时说话的那个，点“就选这个”。';
+  const keys = $('#keys');
+  const k = t => el('kbd', '', t);
+  keys.append('按 ', k('1'), ' 到 ', k(String(Math.min(9, S.n))), ' 播放对应的版本，', k('空格'), ' 暂停或接着放，点波形可以跳到那里');
+  if (S.real) keys.append('；', k('0'), ' 听你的原声');
+  keys.append('。');
+  $('#levelNote').textContent = S.level.target == null ? '' : '各版音量已统一，方便你比较声音。';
+  $('#text').textContent = S.text || '（这一轮的文件夹里没有 text.txt）';
+  if (S.real){
+    const box = $('#realRow'); box.hidden = false;
+    box.append(el('div', 'sub', '对照一下自己的真实说话声，内容与上面的试听稿不同。'));
+    const ui = playerUI(box, 'real', '原声', '0');
+    ui.root = box;
+    loadPlayer('real', '/api/audio/real', ui);
+  }
+  S.cards.forEach(buildCard);
+  if (S.revealed) reveal(false);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+{
+  "title": "Kaikou · reference recordings",
+  "lang": "en",
+  "ui": "en",
+  "intro": "Record 5 seconds of silence first, then three speaking styles (3 takes each), three check lines and one free talk. About 8 minutes.\nPress Space to start, pause one second at the end, press Space to stop. If you stumble, redo the whole take.",
+  "default_place": "room",
+  "places": {
+    "room": {
+      "label": "Your recording room",
+      "note": "Small, soft room, doors and windows closed, AC and fans off. Phone or laptop about 20 cm from your mouth, slightly to one side."
+    }
+  },
+  "items": [
+    {
+      "key": "R1",
+      "type": "room",
+      "title": "Room tone",
+      "min_sec": 5,
+      "hint": "Say nothing for 5 seconds"
+    },
+    {
+      "key": "S1",
+      "type": "read",
+      "title": "Explaining",
+      "takes": 3,
+      "hint": "Calm and clear, like explaining something to a friend",
+      "text": "Bread goes stale faster in the fridge than on the counter. The cold makes the starch inside harden and push the water out. So keep it in a bag at room temperature, and freeze whatever you won't eat within two days."
+    },
+    {
+      "key": "S2",
+      "type": "read",
+      "title": "Chatting",
+      "takes": 3,
+      "hint": "Relaxed, like talking to a friend",
+      "text": "So I finally tried that new noodle place down the street. Honestly, the line was ridiculous, like forty minutes. But the broth was really good, so yeah, I'd probably go again. Just not on a Saturday."
+    },
+    {
+      "key": "S3",
+      "type": "read",
+      "title": "Names and numbers",
+      "takes": 3,
+      "hint": "Say the names the way you normally do",
+      "text": "I edit in Final Cut on a MacBook Pro and export at 4K. A ten minute video takes about twenty minutes to render, and the project folder ends up around thirty gigabytes."
+    },
+    {
+      "key": "V",
+      "type": "read",
+      "title": "Check lines (not used as reference)",
+      "min_sec": 3,
+      "hint": "Natural, a different mood for each line",
+      "lines": [
+        "I left my umbrella at home, and of course it started to rain.",
+        "Wait, how many cookies are left in the jar?",
+        "We should leave by seven if we want a good seat."
+      ]
+    },
+    {
+      "key": "F",
+      "type": "free",
+      "title": "Free talk",
+      "min_sec": 25,
+      "hint": "No script. Talk for about 30 seconds and keep going if you stumble",
+      "prompts": [
+        "Tell me about something you did last weekend, from start to finish."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+.env
+.env.*
+my-project/
+ref/
+vo/
+voices/
+*.npy
+*.wav
+*.mp3
+我的声音试听.html
