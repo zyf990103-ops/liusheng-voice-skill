@@ -85,7 +85,7 @@ def write_listening_page(library=DEFAULT_LIBRARY):
     document = '''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>我的声音试听</title><link rel="icon" href="data:,">
+<title>留声 · 声音试听</title><link rel="icon" href="data:,">
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#172b46;--muted:#65758c;--line:#dbe4f0}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
@@ -95,7 +95,7 @@ h2{font-size:22px;font-weight:600;margin:0 0 12px}audio{display:block;width:100%
 .error{font-size:14px;color:#b22c44;margin:10px 0 0}[hidden]{display:none!important}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101827;--ink:#e7eefb;--muted:#a9b8cf;--line:#32425c}}
 @media(max-width:480px){main{padding:25px 20px}h1{font-size:26px;margin-bottom:25px}h2{font-size:21px}}
-</style></head><body><main><h1>我的声音试听</h1>'''+"\n".join(sections)+'''</main>
+</style></head><body><main><h1>留声 · 声音试听</h1>'''+"\n".join(sections)+'''</main>
 <script>
 const players=Array.from(document.querySelectorAll('audio'));
 players.forEach(player=>{
@@ -126,7 +126,7 @@ def main():
         if args.json:
             print(json.dumps({"default_voice": data["default_voice"], "voices": voices}, ensure_ascii=False, indent=2))
         else:
-            print("我的声音库")
+            print("留声 · 我的声音库")
             for voice in voices:
                 suffix = "（默认）" if voice["id"] == data["default_voice"] else ""
                 print(f"\n{voice['name']}{suffix} · 原试听第{voice['audition_number']}版")

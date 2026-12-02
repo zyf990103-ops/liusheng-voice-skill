@@ -15,7 +15,7 @@
 </head>
 <body>
 <div class="wrap">
-<header><div class="brand"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M3 11v6M8.5 6v16M14 2v24M19.5 8v12M25 11v6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>开口 <span style="font-weight:400;color:var(--muted)">/ 我的声音工作室</span></div><div class="header-line"><h1 id="title"></h1><span id="progress" class="progress"></span></div><div class="flow"><span class="current">01 录下我的声音</span><span class="sep" aria-hidden="true">→</span><span class="">02 听一听，选声音</span><span class="sep" aria-hidden="true">→</span><span class="">03 配成完整旁白</span></div></header>
+<header><div class="brand"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M3 11v6M8.5 6v16M14 2v24M19.5 8v12M25 11v6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>留声 <span style="font-weight:400;color:var(--muted)">/ 我的声音工作室</span></div><div class="header-line"><h1 id="title"></h1><span id="progress" class="progress"></span></div><div class="flow"><span class="current">01 录下我的声音</span><span class="sep" aria-hidden="true">→</span><span class="">02 听一听，选声音</span><span class="sep" aria-hidden="true">→</span><span class="">03 配成完整旁白</span></div></header>
 <section class="intro" id="intro" hidden></section>
 <div class="workspace">
 <aside class="card sidebar" aria-label="录音目录"><h2>录音目录</h2><p>点序号切换 · 已录内容会保留</p><div class="rows" id="grid"></div></aside>
@@ -592,6 +592,7 @@ addEventListener('keydown', e => {
 refresh().then(() => {
   U = L[S.ui] || L.zh;
   document.documentElement.lang = S.ui === 'en' ? 'en' : 'zh-CN';
+  S.title = (S.title || U.title).replace(/^开口/, '留声');
   document.title = S.title || U.title;
   $('#title').textContent = S.title || U.title;
   $('#localNote').textContent = U.local;

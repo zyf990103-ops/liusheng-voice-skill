@@ -1,6 +1,8 @@
-# 开口 · 我的声音（个人改进版）
+# 留声 Liusheng
 
 把本人参考录音保存为讲解版、聊天版和故事版，之后直接按名字配音。故事版是这份作业的默认讲法，单次指定其他版不会修改默认设置。
+
+“留声”是本个人改进版的名称，原有“开口”叫法也可以识别。
 
 这是基于 [syydaniel/kaikou](https://github.com/syydaniel/kaikou) 的个人改进作业，沿用原项目的本地克隆与后期流程。录音提示、试听界面、声音库和调用规则是这次的主要改动。
 
@@ -26,26 +28,26 @@
 
 ## 安装与使用
 
-把本仓库链接交给支持 Skill 的 AI 助手，并说：“帮我安装这个开口 Skill，按照 LOCAL_SETUP.md 配置。”
+把本仓库链接交给支持 Skill 的 AI 助手，并说：“帮我安装这个留声 Skill，按照 LOCAL_SETUP.md 配置。”
 
 手动安装、环境要求与启动命令见 [LOCAL_SETUP.md](LOCAL_SETUP.md)。本地克隆已验证环境为苹果芯片 Mac；首次需要下载模型。
 
 给 AI 的日常调用示例：
 
-> 调用开口，用故事版给下面这段文案配音，大约35秒：【粘贴文案】
+> 调用留声，用故事版给下面这段文案配音，大约35秒：【粘贴文案】
 
-> 用开口的聊天版，给这段日常分享配音：【粘贴文案】
+> 用留声的聊天版，给这段日常分享配音：【粘贴文案】
 
 > 用讲解版，给这段教程配音：【粘贴文案】
 
 命令行使用方式：
 
 ```bash
-python kaikou.py doctor
-python kaikou.py record --out ./my-project/ref/raw
-python kaikou.py voices
-python kaikou.py voice examples/日常分享稿.txt ./my-project/vo --voice 故事版
-python kaikou.py voices --page
+python liusheng.py doctor
+python liusheng.py record --out ./my-project/ref/raw
+python liusheng.py voices
+python liusheng.py voice examples/日常分享稿.txt ./my-project/vo --voice 故事版
+python liusheng.py voices --page
 ```
 
 后面三条需要已录制并登记使用者自己的声音包，结构见 [声音库规则](docs/08_声音库.md) 和 [登记示例](examples/voices.example.json)。

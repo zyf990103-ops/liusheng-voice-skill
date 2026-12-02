@@ -1,4 +1,4 @@
-# 在当前电脑安装
+# 留声 · 安装与使用
 
 此提交包包含 Skill 源码与界面；使用者需录制自己的参考声音并下载本地模型。作者电脑上的私人参考录音、声纹与模型缓存未打包。
 
@@ -9,7 +9,7 @@
 ```bash
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r tools/requirements.txt
-.venv/bin/python kaikou.py doctor
+.venv/bin/python liusheng.py doctor
 ```
 
 还需要 ffmpeg 和 ffprobe（Mac 可用 `brew install ffmpeg`）。首次生成会下载相应模型，之后可复用本地缓存。若模型仍未缓存，离线环境无法首次生成。
@@ -19,7 +19,7 @@ python3.12 -m venv .venv
 启动录音页：
 
 ```bash
-.venv/bin/python kaikou.py record --out ./my-project/ref/raw
+.venv/bin/python liusheng.py record --out ./my-project/ref/raw
 ```
 
 打开终端显示的 localhost 地址，照每遍的提示录音。后续参考清理与逐句生成见 `SKILL.md` 及 `docs/`。
@@ -27,9 +27,11 @@ python3.12 -m venv .venv
 声音库默认位于 `~/.local/share/kaikou/voices/voices.json`，也可设置 `KAIKOU_LIBRARY`。登记格式见 `examples/voices.example.json`，登记文件里的相对路径相对于该文件所在目录。
 
 ```bash
-.venv/bin/python kaikou.py voices
-.venv/bin/python kaikou.py voice 稿子.txt 输出目录 --voice 故事版
-.venv/bin/python kaikou.py voices --page
+.venv/bin/python liusheng.py voices
+.venv/bin/python liusheng.py voice 稿子.txt 输出目录 --voice 故事版
+.venv/bin/python liusheng.py voices --page
 ```
 
 `--page` 生成“我的声音试听.html”，名字在上、播放器在下，三版音频在同一页。它可以直接用浏览器离线打开；盲听服务运行时访问它的 `/voices` 路径也可查看。
+
+Skill 对外名称已改为“留声”；调用示例：“调用留声，用故事版给下面文案配音。” 技术标识与原有命令继续兼容 kaikou。

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23285edd%27/%3E%3Cpath d=%27M8 12v8m8-13v18m8-13v8%27 stroke=%27white%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
-<title>开口 · 选我的声音</title>
+<title>留声 · 选我的声音</title>
 <style>
 :root{--bg:#f1f5fb;--card:#fff;--ink:#172b46;--muted:#65758c;--line:#dbe4f0;--accent:#285edd;--on-accent:#fff;--soft:#eaf0fb;--bar:#a7bce1;--rec:#ce4056;--rec-bg:#fbe9ed;--ok:#247354;--ok-bg:#e8f4ef;--warn:#986012;--warn-bg:#fff2d9}
 @media(prefers-color-scheme:dark){:root{--bg:#101827;--card:#19263b;--ink:#e7eefb;--muted:#a9b8cf;--line:#32425c;--accent:#93b5ff;--on-accent:#142343;--soft:#22334f;--bar:#526c97;--rec:#ff8d9d;--rec-bg:#472a39;--ok:#8bd5b5;--ok-bg:#203e37;--warn:#edc27b;--warn-bg:#493c26}}
@@ -14,7 +14,7 @@
 </style>
 </head>
 <body>
-<div class="wrap"><header><div class="brand"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M3 11v6M8.5 6v16M14 2v24M19.5 8v12M25 11v6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>开口 <span style="font-weight:400;color:var(--muted)">/ 我的声音工作室</span></div><div class="header-line"><h1>选一个，最像平时的你</h1><span class="round" id="roundName"></span></div><div class="flow"><span class="">01 录下我的声音</span><span class="sep" aria-hidden="true">→</span><span class="current">02 听一听，选声音</span><span class="sep" aria-hidden="true">→</span><span class="">03 配成完整旁白</span></div></header>
+<div class="wrap"><header><div class="brand"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M3 11v6M8.5 6v16M14 2v24M19.5 8v12M25 11v6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>留声 <span style="font-weight:400;color:var(--muted)">/ 我的声音工作室</span></div><div class="header-line"><h1>选一个，最像平时的你</h1><span class="round" id="roundName"></span></div><div class="flow"><span class="">01 录下我的声音</span><span class="sep" aria-hidden="true">→</span><span class="current">02 听一听，选声音</span><span class="sep" aria-hidden="true">→</span><span class="">03 配成完整旁白</span></div></header>
 <section class="intro" id="intro"><p id="introText"></p><p class="keys" id="keys"></p><p id="levelNote"></p></section>
 <section class="card" id="textCard"><details class="audition-script"><summary>查看这次的试听文案</summary><p class="script" id="text"></p></details><div class="realrow" id="realRow" hidden></div></section>
 <section class="card reveal" id="reveal" hidden aria-live="polite"></section>
@@ -311,7 +311,7 @@ addEventListener('resize', () => Object.values(P).forEach(p => { sizeCanvas(p); 
 (async () => {
   try { S = await (await fetch('/api/round')).json(); }
   catch (e){ showErr('连不上盲听服务，先在终端里启动 server.py'); return; }
-  document.title = '开口 · 选我的声音';
+  document.title = '留声 · 选我的声音';
   $('#roundName').textContent = S.n + ' 个声音版本 · 顺序已打乱';
   loadDraft();
   $('#introText').textContent = '先听听你的原声，再依次播放下面的版本。听着最像平时说话的那个，点“就选这个”。';
